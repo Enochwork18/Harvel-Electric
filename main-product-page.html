@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>product Description</title>
+  <link rel="stylesheet" href="css/bootstrap-5.3.0-alpha1-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="CSS/main1.css">
+  <link rel="stylesheet" href="Css/Product-desc.css">
+  <script src="JS/angular.min.js"></script>
+  <script src="JS/list.js"></script>
+  <script src="css/bootstrap-5.3.0-alpha1-dist/js/bootstrap.bundle.js"></script>
+  <script src="css/bootstrap-5.3.0-alpha1-dist/js/bootstrap.min.js"></script>
+
+</head>
+
+<body ng-app="myApp">
+
+
+  <header class="fixed-top">
+    <section class="header">
+      <div class="sect" id="sec">
+        <img src="Images/Logo.png" alt=""><p>arvell Electric</p>
+      </div>
+      <div class="sect">
+        <a href="./Home-page.html">Home</a>
+        <a href="main-product-page.html">Categories</a>
+        <a href="About.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="sect">
+        <input type="text" placeholder="Search Product"><img src="Images/bootstrap-icons-1.10.3/search.svg" alt="">
+      </div>
+      <div class="sect">
+        <div class="s-sect">
+          <img src="Images/bootstrap-icons-1.10.3/person.svg" alt=""> <p>Account</p>
+         </div>
+         <div class="s-sect">
+           <img src="Images/bootstrap-icons-1.10.3/cart-plus.svg" alt=""> <p>Cart</p>
+         </div>
+      </div>
+    </section>
+
+           <nav class="navbar fixed-top">
+            <div class="container-fluid">
+              <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                  <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                  <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                    <li class="nav-item">
+                      <a class="nav-link active" aria-current="page" href="#">Homepage</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">Deals</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                      <div class="nav-search">
+                        <input type="text" placeholder="Search Product" maxlength="15" ng-model="search">
+                        <img src="css/bootstrap-icons-1.10.3/search.svg" alt="">
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </nav>
+      </header>
+
+<section class="body" >
+  
+  <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions"><img src="css/bootstrap-icons-1.10.3/cart.svg" alt=""></button>
+  
+</div>
+<div class="offcanvas offcanvas-start" data-bs-scroll="true" tabindex="-1" id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasWithBothOptionsLabel"></h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <p>          <div class = "cart">
+          <div class = "panel-panel-primary">
+            <div class = "panel-heading">
+              <h5>MY CART</h5>
+              <p>click the red button to remove item</p>
+            </div>
+            <div class = "panel-body-table-responsive">
+              <table class = "table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat = "cart in carts" ng-init = "setTotals(cart)">
+                    <td>{{cart.name}}</td>
+                    <td>£{{cart.price}}</td>
+                    <td><button type = "button" ng-click = "remove_cart(cart)" class = "btn btn-danger"></button></td>
+                  </tr>
+                  <tr>
+                    <td align = "right">Total</td>
+                    <td>£{{total}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div> </p>
+      </div>
+    </div>
+
+    
+    
+    
+    <!-- Side Menu                             -->
+    
+    
+    <div class="container-wrapper">
+      
+
+      <div class="container">
+        <div class="sidebar">
+          <div class="sidehead">
+            
+            
+            
+            <hr style="margin: 15px; border: 1px solid yellowgreen">
+
+          </div>
+
+
+          <div class="sidebody" style="height: 100%">
+            <div class="searchbar">
+              
+              <input type="search" placeholder="search products" ng-model="search"> <img class="icons"
+              src="css/bootstrap-icons-1.10.3/search.svg" alt="">
+              
+              
+              
+              
+            </div>
+            <h2 class="dub"> CATERGORY <br>
+              <ul class="categories">
+                <li class="catergory"><a href="products/Home-and-Offices.html">Home & Offices</a></li> <br>
+                <li class="catergory"><a href="products/Electronics.html">Electronics</a></li> <br>
+                <li class="catergory"><a href="products/Computing.html">Computing</a></li> <br>
+                <li class="catergory"><a href="products/Phones-and-accessories.html">Phones & Accessories</a></li> <br>
+                
+              </ul>
+              <br>
+            </h2>
+            
+            <div class="sidefoot">
+              <hr style="margin: 15px 0; border: 1px solid yellowgreen">
+              
+              <div class="ico">
+                <a href=""><img src="Images/bootstrap-icons-1.10.3/whatsapp.svg" alt=""></a>
+                <a href=""><img src="Images/bootstrap-icons-1.10.3/linkedin.svg" alt=""></a>
+                <a href=""><img src="Images/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                <a href=""><img src="Images/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      
+      
+      
+      <!-- Product list AND add to cart -->
+      
+      
+      <section class="product-grid-container">
+        
+        <div class="box-hover">
+          <div class="product-container">
+            <div class="product-image-wrapper">
+              <img src="Images/Project images/Cut Compting images/Asus Laptop.png" class="product-image">
+            </div>
+            <div class="product-info-container">
+              <div class="line1">
+                <h3 class="product-title">Asus Laptop</h3>
+                <p>$30.00</p>
+              </div>
+              <h3 class="product-info">Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolo.</h3>
+                    <!-- Button trigger modal -->
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop1">
+                      view details
+                    </button>
+                    
+                    <!-- Modal -->
+                    <div class="modal fade" id="staticBackdrop1" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                      <div class="modal-dialog" >
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ></button>
+                          </div>
+        <div class="modal-body" >
+            <section class="body" >
+              <div class="container">
+                <div class="content-container">
+                  <div class="img-wrapper">
+                    <img src="Images/Project images/Cut Compting images/Asus Laptop.png"  alt="image"> <br><br>
+                    <hr>
+                    <div class="xtra-info">
+                      <p>Share This Product</p>
+                      <a href="#"><img class="icon"src="css/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                      <a href="#"> <img class="icon"src="css/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+                    </div>
+                  </div>
+                  <p class="sticker">Free Delivery* </p>
+                  <div class="info-cont">
+                    <h3 class="Title">Asus Laptop</h3>
+                    <p class="brand">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum mollitia ut, quos atque voluptate ullam </p>
+                    <hr>
+                    <h1 class="price">$30.00</h1>
+                    <p class="stock">in stock</p>
+                    <p>+ shipping from ₦210 to LEKKI-AJAH (SANGOTEDO)</p>
+                    <button><img src="Images/bootstrap-icons-1.10.3/cart-plus.svg">Add To Cart</button>
+                    <hr>
+                    <div class="xtra-info2">
+                      <ul>
+                        <p><h3>PRODUCT DESCRIPTION</h3></p>
+                        <li>STORAGE:  </li>
+                        <li>COLOR:  </li>
+                        <li>GENERAL INFORMATION:</li>
+                        <li>POWER CAPACITY: </li>
+                        <li></li>
+                      </ul>
+                    </div>
+                        </div> 
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="product documents/product-description.docx" download><button type="button" class="btn btn-primary">Download details</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="box-hover">
+  <div class="product-container">
+    <div class="product-image-wrapper">
+      <img src="Images/Project images/Cut Compting images/Asus system unit.png" class="product-image">
+    </div>
+    <div class="product-info-container">
+      <div class="line1">
+        <h3 class="product-title">Airpods Pro</h3>
+        <p>$30</p>
+      </div>
+      <h3 class="product-info">Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolo.</h3>
+      <!-- Button trigger modal -->
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop2">
+        view details
+      </button>
+      
+      <!-- Modal -->
+      <div class="modal fade" id="staticBackdrop2" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog" >
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ></button>
+            </div>
+            <div class="modal-body" >
+              <section class="body" >
+                <div class="container">
+                  <div class="content-container">
+                    <div class="img-wrapper">
+                      <img src="Images/Project images/Cut Compting images/Asus system unit.png Laptop.png"  alt="image"> <br><br>
+                      <hr>
+                      <div class="xtra-info">
+                        <p>Share This Product</p>
+                        <a href="#"><img class="icon"src="css/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                        <a href="#"> <img class="icon"src="css/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+                      </div>
+                    </div>
+                    <p class="sticker">Free Delivery* </p>
+                    <div class="info-cont">
+                      <h3 class="Title">Airpods Pro</h3>
+                      <p class="brand">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum mollitia ut, quos atque voluptate ullam </p>
+                      <hr>
+                            <h1 class="price">$30</h1>
+                            <p class="stock">in stock</p>
+                            <p>+ shipping from ₦210 to LEKKI-AJAH (SANGOTEDO)</p>
+                            <button><img src="Images/bootstrap-icons-1.10.3/cart-plus.svg">Add To Cart</button>
+                            <hr>
+                            <div class="xtra-info2">
+                              <ul>
+                                <p><h3>PRODUCT DESCRIPTION</h3></p>
+                                <li>STORAGE:  </li>
+                                <li>COLOR:  </li>
+                                <li>GENERAL INFORMATION:</li>
+                                <li>POWER CAPACITY: </li>
+                                <li></li>
+                              </ul>
+                            </div>
+                          </div> 
+                        </div>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <a href="product documents/product-description.docx" download><button type="button" class="btn btn-primary">Download details</button></a>
+                      </div>
+                    </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="box-hover">
+  <div class="product-container">
+    <div class="product-image-wrapper">
+      <img src="Images/Project images/Electronics cut Pictures/Home theatres.png" class="product-image">
+    </div>
+    <div class="product-info-container">
+      <div class="line1">
+        <h3 class="product-title">Airpods Pro</h3>
+        <p>$30</p>
+      </div>
+      <h3 class="product-info">Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolo.</h3>
+      <!-- Button trigger modal -->
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop3">
+        view details
+      </button>
+      
+      <!-- Modal -->
+      <div class="modal fade" id="staticBackdrop3" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog" >
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ></button>
+            </div>
+            <div class="modal-body" >
+              <section class="body" >
+                <div class="container">
+                  <div class="content-container">
+                    <div class="img-wrapper">
+                      <img src="Images/Project images/Electronics cut Pictures/Home theatres.png"  alt="image"> <br><br>
+                      <hr>
+                      <div class="xtra-info">
+                        <p>Share This Product</p>
+                        <a href="#"><img class="icon"src="css/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                        <a href="#"> <img class="icon"src="css/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+                      </div>
+                    </div>
+                    <p class="sticker">Free Delivery* </p>
+                    <div class="info-cont">
+                      <h3 class="Title">Airpods Pro</h3>
+                      <p class="brand">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum mollitia ut, quos atque voluptate ullam </p>
+                      <hr>
+                      <h1 class="price">$30</h1>
+                      <p class="stock">in stock</p>
+                      <p>+ shipping from ₦210 to LEKKI-AJAH (SANGOTEDO)</p>
+                      <button><img src="Images/bootstrap-icons-1.10.3/cart-plus.svg">Add To Cart</button>
+                      <hr>
+                      <div class="xtra-info2">
+                              <ul>
+                                <p><h3>PRODUCT DESCRIPTION</h3></p>
+                                <li>STORAGE:  </li>
+                                <li>COLOR:  </li>
+                                <li>GENERAL INFORMATION:</li>
+                                <li>POWER CAPACITY: </li>
+                                <li></li>
+                              </ul>
+                            </div>
+                          </div> 
+                        </div>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <a href="product documents/product-description.docx" download><button type="button" class="btn btn-primary">Download details</button></a>
+                      </div>
+                    </div>
+    </div>
+  </div>
+</div>
+            </div>
+          </div>
+        </div>
+        
+        
+        <div class="box-hover">
+          <div class="product-container">
+            <div class="product-image-wrapper">
+              <img src="Images/Project images/Home office/AC split Unit.png" class="product-image">
+            </div>
+            <div class="product-info-container">
+              <div class="line1">
+                <h3 class="product-title">AC split Unit</h3>
+                <p>$60.00</p>
+              </div>
+              <h3 class="product-info">Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolo.</h3>
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop5">
+                view details
+              </button>
+              
+              <!-- Modal -->
+              <div class="modal fade" id="staticBackdrop5" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog" >
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ></button>
+                    </div>
+                    <div class="modal-body" >
+                      <section class="body" >
+                        <div class="container">
+                          <div class="content-container">
+                            <div class="img-wrapper">
+                              <img src="Images/Project images/Home office/AC split Unit.png"  alt="image"> <br><br>
+                              <hr>
+                              <div class="xtra-info">
+                                <p>Share This Product</p>
+                                <a href="#"><img class="icon"src="css/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                                <a href="#"> <img class="icon"src="css/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+                              </div>
+                            </div>
+                            <p class="sticker">Free Delivery* </p>
+                            <div class="info-cont">
+                              <h3 class="Title">Airpods Pro</h3>
+                              <p class="brand">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum mollitia ut, quos atque voluptate ullam </p>
+                              <hr>
+                              <h1 class="price">$30</h1>
+                              <p class="stock">in stock</p>
+                              <p>+ shipping from ₦210 to LEKKI-AJAH (SANGOTEDO)</p>
+                              <button><img src="Images/bootstrap-icons-1.10.3/cart-plus.svg">Add To Cart</button>
+                              <hr>
+                              <div class="xtra-info2">
+                                <ul>
+                                  <p><h3>PRODUCT DESCRIPTION</h3></p>
+                                  <li>STORAGE:  </li>
+                                  <li>COLOR:  </li>
+                                  <li>GENERAL INFORMATION:</li>
+                                  <li>POWER CAPACITY: </li>
+                                  <li></li>
+                                </ul>
+                              </div>
+                        </div> 
+                    </div>
+                  </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="product documents/product-description.docx" download><button type="button" class="btn btn-primary">Download details</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="box-hover">
+  <div class="product-container">
+    <div class="product-image-wrapper">
+      <img src="Images/Project images/Home office/Gas cooker.png" class="product-image">
+            </div>
+            <div class="product-info-container">
+              <div class="line1">
+                <h3 class="product-title">Gas Cooker</h3>
+                <p>$37.00</p>
+              </div>
+              <h3 class="product-info">Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolo.</h3>
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop6">
+                view details
+              </button>
+              
+              <!-- Modal -->
+              <div class="modal fade" id="staticBackdrop6" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog" >
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ></button>
+                    </div>
+                    <div class="modal-body" >
+                      <section class="body" >
+                        <div class="container">
+                          <div class="content-container">
+                            <div class="img-wrapper">
+                              <img src="Images/Project images/Home office/Gas cooker.png"  alt="image"> <br><br>
+                              <hr>
+                              <div class="xtra-info">
+                                <p>Share This Product</p>
+                                <a href="#"><img class="icon"src="css/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                                <a href="#"> <img class="icon"src="css/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+                              </div>
+                            </div>
+                            <p class="sticker">Free Delivery* </p>
+                            <div class="info-cont">
+                              <h3 class="Title">Airpods Pro</h3>
+                              <p class="brand">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum mollitia ut, quos atque voluptate ullam </p>
+                              <hr>
+                              <h1 class="price">$30</h1>
+                              <p class="stock">in stock</p>
+                              <p>+ shipping from ₦210 to LEKKI-AJAH (SANGOTEDO)</p>
+                              <button><img src="Images/bootstrap-icons-1.10.3/cart-plus.svg">Add To Cart</button>
+                              <hr>
+                              <div class="xtra-info2">
+                                <ul>
+                                  <p><h3>PRODUCT DESCRIPTION</h3></p>
+                                  <li>STORAGE:  </li>
+                                  <li>COLOR:  </li>
+                                  <li>GENERAL INFORMATION:</li>
+                                  <li>POWER CAPACITY: </li>
+                                  <li></li>
+                                </ul>
+                              </div>
+                            </div> 
+                    </div>
+                  </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="product documents/product-description.docx" download><button type="button" class="btn btn-primary">Download details</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="box-hover">
+      <div class="product-container">
+        <div class="product-image-wrapper">
+          <img src="Images/Project images/Electronics cut Pictures/Television 3.png" class="product-image">
+        </div>
+        <div class="product-info-container">
+          <div class="line1">
+            <h3 class="product-title">Television</h3>
+            <p>$89.99</p>
+          </div>
+          <h3 class="product-info">Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolo.</h3>
+                    <!-- Button trigger modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop7">
+  view details
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="staticBackdrop7" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog" >
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ></button>
+      </div>
+      <div class="modal-body" >
+        <section class="body" >
+          <div class="container">
+            <div class="content-container">
+              <div class="img-wrapper">
+                <img src="Images/Project images/Electronics cut Pictures/Television 3.png"  alt="image"> <br><br>
+                <hr>
+                <div class="xtra-info">
+                  <p>Share This Product</p>
+                  <a href="#"><img class="icon"src="css/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                  <a href="#"> <img class="icon"src="css/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+                </div>
+              </div>
+              <p class="sticker">Free Delivery* </p>
+              <div class="info-cont">
+                <h3 class="Title">Television</h3>
+                <p class="brand">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum mollitia ut, quos atque voluptate ullam </p>
+                <hr>
+                <h1 class="price">$30</h1>
+                <p class="stock">in stock</p>
+                <p>+ shipping from ₦210 to LEKKI-AJAH (SANGOTEDO)</p>
+                <button><img src="Images/bootstrap-icons-1.10.3/cart-plus.svg">Add To Cart</button>
+                <hr>
+                <div class="xtra-info2">
+                  <ul>
+                    <p><h3>PRODUCT DESCRIPTION</h3></p>
+                    <li>STORAGE:  </li>
+                    <li>COLOR:  </li>
+                    <li>GENERAL INFORMATION:</li>
+                    <li>POWER CAPACITY: </li>
+                    <li></li>
+                  </ul>
+                </div>
+                        </div> 
+                      </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="product documents/product-description.docx" download><button type="button" class="btn btn-primary">Download details</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="box-hover">
+  <div class="product-container">
+    <div class="product-image-wrapper">
+      <img src="Images/Project images/Home office/Blender.png" class="product-image">
+    </div>
+    <div class="product-info-container">
+      <div class="line1">
+        <h3 class="product-title">Blender</h3>
+        <p>$40.00</p>
+      </div>
+      <h3 class="product-info">Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolo.</h3>
+      <!-- Button trigger modal -->
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop8">
+        view details
+      </button>
+      
+      <!-- Modal -->
+      <div class="modal fade" id="staticBackdrop8" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog" >
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ></button>
+            </div>
+            <div class="modal-body" >
+              <section class="body" >
+                <div class="container">
+                  <div class="content-container">
+                    <div class="img-wrapper">
+                      <img src="Images/Project images/Home office/Blender.png"  alt="image"> <br><br>
+                      <hr>
+                      <div class="xtra-info">
+                        <p>Share This Product</p>
+                        <a href="#"><img class="icon"src="css/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                        <a href="#"> <img class="icon"src="css/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+                      </div>
+                        </div>
+                        <p class="sticker">Free Delivery* </p>
+                        <div class="info-cont">
+                          <h3 class="Title">Blender</h3>
+                          <p class="brand">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum mollitia ut, quos atque voluptate ullam </p>
+                          <hr>
+                          <h1 class="price">$80</h1>
+                          <p class="stock">in stock</p>
+                          <p>+ shipping from ₦210 to LEKKI-AJAH (SANGOTEDO)</p>
+                          <button><img src="Images/bootstrap-icons-1.10.3/cart-plus.svg">Add To Cart</button>
+                          <hr>
+                          <div class="xtra-info2">
+                            <ul>
+                              <p><h3>PRODUCT DESCRIPTION</h3></p>
+                              <li>STORAGE:  </li>
+                              <li>COLOR:  </li>
+                              <li>GENERAL INFORMATION:</li>
+                              <li>POWER CAPACITY: </li>
+                              <li></li>
+                            </ul>
+                          </div>
+                        </div> 
+                      </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="product documents/product-description.docx" download><button type="button" class="btn btn-primary">Download details</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="box-hover">
+  <div class="product-container">
+    <div class="product-image-wrapper">
+      <img src="Images/Project images/Cut Compting images/gaming mouse.png" class="product-image">
+    </div>
+    <div class="product-info-container">
+      <div class="line1">
+        <h3 class="product-title">gaming mouse</h3>
+        <p>$30</p>
+      </div>
+      <h3 class="product-info">Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolo.</h3>
+      <!-- Button trigger modal -->
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop9">
+        view details
+      </button>
+      
+      <!-- Modal -->
+      <div class="modal fade" id="staticBackdrop9" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog" >
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ></button>
+            </div>
+            <div class="modal-body" >
+              <section class="body" >
+                <div class="container">
+                  <div class="content-container">
+                    <div class="img-wrapper">
+                      <img src="Images/Project images/Cut Compting images/gaming mouse.png"  alt="image"> <br><br>
+                      <hr>
+                      <div class="xtra-info">
+                        <p>Share This Product</p>
+                        <a href="#"><img class="icon"src="css/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                        <a href="#"> <img class="icon"src="css/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+                      </div>
+                    </div>
+                    <p class="sticker">Free Delivery* </p>
+                    <div class="info-cont">
+                      <h3 class="Title">gaming mouse</h3>
+                      <p class="brand">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum mollitia ut, quos atque voluptate ullam </p>
+                      <hr>
+                      <h1 class="price">$10</h1>
+                      <p class="stock">in stock</p>
+                      <p>+ shipping from ₦210 to LEKKI-AJAH (SANGOTEDO)</p>
+                      <button><img src="Images/bootstrap-icons-1.10.3/cart-plus.svg">Add To Cart</button>
+                      <hr>
+                      <div class="xtra-info2">
+                        <ul>
+                          <p><h3>PRODUCT DESCRIPTION</h3></p>
+                          <li>STORAGE:  </li>
+                          <li>COLOR:  </li>
+                          <li>GENERAL INFORMATION:</li>
+                          <li>POWER CAPACITY: </li>
+                          <li></li>
+                        </ul>
+                            </div>
+                          </div> 
+                        </div>
+                      </div>
+                      <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="product documents/product-description.docx" download><button type="button" class="btn btn-primary">Download details</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+          </div>
+            </div>
+          </div>
+        </div>
+        
+        
+        <div class="box-hover">
+          <div class="product-container">
+            <div class="product-image-wrapper">
+              <img src="Images/Project images/Cut Compting images/Laptop Bagpack 2.png" class="product-image">
+            </div>
+            <div class="product-info-container">
+              <div class="line1">
+                <h3 class="product-title">Laptop Bagpack</h3>
+                <p>$30</p>
+              </div>
+              <h3 class="product-info">Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolo.</h3>
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop10">
+                view details
+              </button>
+              
+              <!-- Modal -->
+              <div class="modal fade" id="staticBackdrop10" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog" >
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ></button>
+                    </div>
+                    <div class="modal-body" >
+                      <section class="body" >
+                        <div class="container">
+                          <div class="content-container">
+                            <div class="img-wrapper">
+                              <img src="Images/Project images/Cut Compting images/Laptop Bagpack 2.png"  alt="image"> <br><br>
+                              <hr>
+                            <div class="xtra-info">
+                                <p>Share This Product</p>
+                                <a href="#"><img class="icon"src="css/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                                <a href="#"> <img class="icon"src="css/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+                              </div>
+                            </div>
+                            <p class="sticker">Free Delivery* </p>
+                            <div class="info-cont">
+                              <h3 class="Title">Laptop Bagpack</h3>
+                              <p class="brand">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum mollitia ut, quos atque voluptate ullam </p>
+                              <hr>
+                              <h1 class="price">$60</h1>
+                              <p class="stock">in stock</p>
+                              <p>+ shipping from ₦210 to LEKKI-AJAH (SANGOTEDO)</p>
+                              <button><img src="Images/bootstrap-icons-1.10.3/cart-plus.svg">Add To Cart</button>
+                              <hr>
+                              <div class="xtra-info2">
+                              <ul>
+                                <p><h3>PRODUCT DESCRIPTION</h3></p>
+                                <li>STORAGE:  </li>
+                                <li>COLOR:  </li>
+                                <li>GENERAL INFORMATION:</li>
+                                <li>POWER CAPACITY: </li>
+                                <li></li>
+                              </ul>
+                            </div>
+                        </div> 
+                      </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="product documents/product-description.docx" download><button type="button" class="btn btn-primary">Download details</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="box-hover">
+  <div class="product-container">
+    <div class="product-image-wrapper">
+      <img src="Images/Project images/Electronics cut Pictures/LG speakers.png" class="product-image">
+    </div>
+    <div class="product-info-container">
+      <div class="line1">
+        <h3 class="product-title">LG speakers</h3>
+        <p>$80</p>
+      </div>
+      <h3 class="product-info">Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolo.</h3>
+      <!-- Button trigger modal -->
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop11">
+        view details
+      </button>
+      
+      <!-- Modal -->
+      <div class="modal fade" id="staticBackdrop11" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog" >
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ></button>
+            </div>
+            <div class="modal-body" >
+              <section class="body" >
+                <div class="container">
+                  <div class="content-container">
+                    <div class="img-wrapper">
+                      <img src="Images/Project images/Electronics cut Pictures/LG speakers.png"  alt="image"> <br><br>
+                      <hr>
+                      <div class="xtra-info">
+                        <p>Share This Product</p>
+                        <a href="#"><img class="icon"src="css/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                        <a href="#"> <img class="icon"src="css/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+                      </div>
+                    </div>
+                    <p class="sticker">Free Delivery* </p>
+                    <div class="info-cont">
+                      <h3 class="Title">LG speaker</h3>
+                      <p class="brand">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum mollitia ut, quos atque voluptate ullam </p>
+                      <hr>
+                      <h1 class="price">$80</h1>
+                      <p class="stock">in stock</p>
+                      <p>+ shipping from ₦210 to LEKKI-AJAH (SANGOTEDO)</p>
+                      <button><img src="Images/bootstrap-icons-1.10.3/cart-plus.svg">Add To Cart</button>
+                      <hr>
+                      <div class="xtra-info2">
+                        <ul>
+                          <p><h3>PRODUCT DESCRIPTION</h3></p>
+                          <li>STORAGE:  </li>
+                              <li>COLOR:  </li>
+                              <li>GENERAL INFORMATION:</li>
+                              <li>POWER CAPACITY: </li>
+                              <li></li>
+                            </ul>
+                          </div>
+                        </div> 
+                      </div>
+                    </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="product documents/product-description.docx" download><button type="button" class="btn btn-primary">Download details</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="box-hover">
+      <div class="product-container">
+        <div class="product-image-wrapper">
+          <img src="Images/Project images/Home office/Coffee machine.png" class="product-image">
+        </div>
+        <div class="product-info-container">
+          <div class="line1">
+            <h3 class="product-title">Coffee machine</h3>
+            <p>$30</p>
+          </div>
+          <h3 class="product-info">Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolo.</h3>
+          <!-- Button trigger modal -->
+          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop12">
+            view details
+          </button>
+          
+          <!-- Modal -->
+          <div class="modal fade" id="staticBackdrop12" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog" >
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ></button>
+                </div>
+                <div class="modal-body" >
+                  <section class="body" >
+                    <div class="container">
+                      <div class="content-container">
+                        <div class="img-wrapper">
+                          <img src="Images/Project images/Home office/Coffee machine.png"  alt="image"> <br><br>
+                          <hr>
+                          <div class="xtra-info">
+                            <p>Share This Product</p>
+                            <a href="#"><img class="icon"src="css/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                            <a href="#"> <img class="icon"src="css/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+                          </div>
+                        </div>
+                        <p class="sticker">Free Delivery* </p>
+                        <div class="info-cont">
+                          <h3 class="Title">Coffee machine</h3>
+                          <p class="brand">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum mollitia ut, quos atque voluptate ullam </p>
+                          <hr>
+                          <h1 class="price">$30</h1>
+                          <p class="stock">in stock</p>
+                          <p>+ shipping from ₦210 to LEKKI-AJAH (SANGOTEDO)</p>
+                          <button><img src="Images/bootstrap-icons-1.10.3/cart-plus.svg">Add To Cart</button>
+                          <hr>
+                          <div class="xtra-info2">
+                            <ul>
+                              <p><h3>PRODUCT DESCRIPTION</h3></p>
+                              <li>STORAGE:  </li>
+                              <li>COLOR:  </li>
+                              <li>GENERAL INFORMATION:</li>
+                              <li>POWER CAPACITY: </li>
+                              <li></li>
+                            </ul>
+                          </div>
+                        </div> 
+                    </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="product documents/product-description.docx" download><button type="button" class="btn btn-primary">Download details</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="box-hover">
+  <div class="product-container">
+    <div class="product-image-wrapper">
+      <img src="Images/Project images/Home office/Microwave.png" class="product-image">
+    </div>
+    <div class="product-info-container">
+      <div class="line1">
+        <h3 class="product-title">Microwave</h3>
+        <p>$129.99</p>
+      </div>
+      <h3 class="product-info">Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolo.</h3>
+      <!-- Button trigger modal -->
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop13">
+        view details
+      </button>
+      
+      <!-- Modal -->
+      <div class="modal fade" id="staticBackdrop13" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog" >
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" ></button>
+            </div>
+            <div class="modal-body" >
+              <section class="body" >
+                <div class="container">
+                    <div class="content-container">
+                        <div class="img-wrapper">
+                          <img src="Images/Project images/Home office/Microwave.png"  alt="image"> <br><br>
+                          <hr>
+                          <div class="xtra-info">
+                            <p>Share This Product</p>
+                            <a href="#"><img class="icon"src="css/bootstrap-icons-1.10.3/facebook.svg" alt=""></a>
+                            <a href="#"> <img class="icon"src="css/bootstrap-icons-1.10.3/twitter.svg" alt=""></a>
+                          </div>
+                        </div>
+                        <p class="sticker">Free Delivery* </p>
+                        <div class="info-cont">
+                          <h3 class="Title">Microwave</h3>
+                          <p class="brand">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum mollitia ut, quos atque voluptate ullam </p>
+                          <hr>
+                          <h1 class="price">$129.99</h1>
+                          <p class="stock">in stock</p>
+                          <p>+ shipping from ₦210 to LEKKI-AJAH (SANGOTEDO)</p>
+                          <button><img src="Images/bootstrap-icons-1.10.3/cart-plus.svg">Add To Cart</button>
+                          <hr>
+                          <div class="xtra-info2">
+                            <ul>
+                              <p><h3>PRODUCT DESCRIPTION</h3></p>
+                              <li>STORAGE:  </li>
+                              <li>COLOR:  </li>
+                              <li>GENERAL INFORMATION:</li>
+                              <li>POWER CAPACITY: </li>
+                              <li></li>
+                            </ul>
+                          </div>
+                        </div> 
+                    </div>
+                  </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="product documents/product-description.docx" download><button type="button" class="btn btn-primary">Download details</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+
+</div>
+</section>
+
+
+
+</body>
+
+</html>

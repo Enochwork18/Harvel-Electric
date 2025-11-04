@@ -1,0 +1,296 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing:border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+body{
+    background: rgb(10, 10, 9);
+    color:#fff;
+
+    /* background-image: url(pexels-emmanuel-ikwuegbu-7861963.jpg); */
+    width: 100%;
+    height: 100vh;
+    background-size: cover;
+     background-position: center;
+    background-image: no-repeat;
+    width: 100%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+
+
+/* 
+    background-image: url(13.jpg);
+    width: 100%;
+    height: 100vh;
+    background-size: cover;
+     background-position: center;
+    background-image: no-repeat; */
+    /* background-image: initial; */
+}
+#header{
+    /* background-image: url(pexels-emmanuel-ikwuegbu-7861963.jpg); */
+    width: 100%;
+    height: 100vh;
+}
+.container{
+    padding: 10px 10%;
+}
+nav{
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.section-padding{
+     padding: 100px 0;
+}
+.texte{
+      text-align: center;
+      color:#fbaf11;
+      width: auto;
+      height: auto;
+      margin: auto;
+      padding: auto;
+      margin-top: auto;
+      margin-bottom: auto;
+      font-size: 50px;
+      font-weight: 900;
+
+}
+/* .pp {
+    font-size: 10px;
+    font-weight: 20;
+    text-align:right;
+    margin-top:60px ;
+    color: #fbaf11;
+} */
+.texty {
+     text-align:left;
+     width: auto;
+      height: auto;
+      margin: auto;
+     padding: 10px;
+     margin-left: 20px;
+     color:lightblue;
+}
+.to p{
+    text-align: center;
+    color:black;
+}
+.VV{
+    text-align: center;
+}
+
+  /* carousel */
+.carousel-item{
+     height: 100vh;
+     min-height: 300px;
+}
+.carousel-caption{
+    bottom: 220px;
+    z-index: 2;
+}
+.carousel-caption h5{
+    font-size: 45px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+.carousel-caption p{
+    width: 60%;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.9;
+}
+.carousel-inner::before{
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top:0;
+    left: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 1;
+}
+
+/* <team */
+#services .container{
+    width: 100%;
+    position: relative;
+    
+}
+.head-row{
+    display: block;
+    text-align: center;
+    margin-left: 35%;
+    margin-top: -40px;
+
+}
+.head-row h2{
+    font-size: 50px;
+    color: #fbaf11;
+    font-weight: 600;
+}
+
+.text{
+    color: orange;
+}
+
+.row{
+    margin: 0 6vh;
+}
+ .about-text h1{
+    font-size: 50px;
+    color: #fbaf11;
+    font-weight: 400;
+}
+
+ /* nav */
+.navbar-nav a{
+    font-size: 15;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.navbar-light .navbar-brand{
+    color: #0000;
+    font-size: 25px;
+    text-transform: uppercase;
+    font-weight: 200;
+    letter-spacing: 2px;
+}
+.navbar-light .navbar-brand:focus,
+.navbar-light .navbar-brand:hover{
+     color: #000;
+}
+.navbar-light .navbar-nav .navbar-link{
+    color: #000;
+}
+
+.w-100{
+    height: 100vh;
+}
+.service .card-body i{
+     font-size: 30px;
+     border-top: 20px;
+     width: 30px;
+     height: 20px;
+     border-left: 20px;
+     border-radius: 10px;
+}
+ .service .card-body i{
+    font-size: 50px;
+ }
+
+ .team .card-body i{
+    font-size: 20px;
+ }
+
+ .portfolio .card{
+    box-shadow: 15px 15px 40px rgba(0,0,0,0.15);
+ }
+
+ .team .card{
+    box-shadow: 15px 15px 40px rgba(0,0,0,0.15);
+ }
+ .copyright{
+    width: 100%;
+    text-align: center;
+    padding: 25px 0;
+    background: #888484;
+    font-weight: 300;
+    margin-top: 20px;
+}
+.copyright i{
+    color:#ff004f;
+}
+/* --------------------css for small screens------- */
+nav .fas{
+    display: none;
+}
+/* logo */
+.logo{
+    color: #ff002f;
+}
+/* header-text */
+.header-text p{
+    color:#ff002f;
+}
+<!----teaqms---->
+ 
+
+
+/* ----it's responsive */
+
+@media only screen and (min-width:768px) and (max-width: 991px){
+    .carousel-caption{
+        bottom: 370px;
+    }
+    .carousel-caption p{
+          width: 100%;
+    }
+    .row{
+        margin-bottom: 30px;
+        margin-top: 30px;
+        display: flex;
+        direction: initial;
+        width: 50px;
+        height: 40px;
+        padding: 10px;
+        
+    }
+    .img-area img{
+        width: 100%;
+    }
+     .col-12 .col-md-12 .col-lg-4{
+        display: flex;
+        border-top: 0ch;
+        box-sizing: 50px ;
+        margin-left: 10px;
+
+     }
+}
+@media only screen and (max-width: 767px){
+    .navbar-nav{
+        text-align: center;
+    }
+    .carousel-caption{
+        bottom: 125px
+    }
+    .carousel-caption h5{
+        font-size: 17px;
+    }
+    .carousel-caption a{
+        padding: 10px 15px;
+    }
+    .carousel-caption p{
+        width: 100%;
+        line-height: 1.6;
+        font-size: 12px;
+    }
+}
+
+<!------about section-->
+.about{
+     display: flex;
+     border: 10%;
+     border-width: 10px;
+     border-radius: 10px;
+     border-top:20px
+}
+.about-img{
+     border-top: 10px;
+
+}
+.container{
+     display: flex;
+}
+
+.row{
+    display: flex;
+}

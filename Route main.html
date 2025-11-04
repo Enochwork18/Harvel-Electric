@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harvel Electric</title>
+    <link rel="icon" href="Images/Logo1.jpg">
+    <link rel="stylesheet" href="Css/bootstrap-5.3.0-alpha1-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="Css/style.css">
+    <link rel="stylesheet" href="Css/main.css">
+    <link rel="stylesheet" href="Css/Product-desc.css">
+    <script src="Css/bootstrap-5.3.0-alpha1-dist/js/bootstrap.bundle.js"></script>
+    <script src="Css/bootstrap-5.3.0-alpha1-dist/css/bootstrap.min.css"></script>
+    </head>
+<body ng-app="myApp">
+    <header class="fixed-top">
+        <section class="header">
+          <div class="sect" id="sec">
+            <img src="Images/Logo.png" alt=""><p>arvell Electric</p>
+          </div>
+          <div class="sect">
+            <a href="#/">Home</a>
+            <a href="#/">Categories</a>
+            <a href="#!About">About</a>
+            <a href="#">Contact</a>
+          </div>
+          <div class="sect">
+            <input type="text" placeholder="Search Product"><img src="Images/bootstrap-icons-1.10.3/search.svg" alt="">
+          </div>
+          <div class="sect">
+            <div class="s-sect">
+              <img src="Images/bootstrap-icons-1.10.3/person.svg" alt=""> <p>Account</p>
+             </div>
+             <div class="s-sect">
+               <img src="Images/bootstrap-icons-1.10.3/cart-plus.svg" alt=""> <p>Cart</p>
+             </div>
+          </div>
+        </section>
+    
+               <nav class="navbar fixed-top">
+                <div class="container-fluid">
+                  <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                  </button>
+                  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                    <div class="offcanvas-header">
+                      <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                      <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                          <a class="nav-link active" aria-current="page" href="#">Homepage</a>
+                        </li>
+                        <li class="nav-item">
+                          <a class="nav-link" href="#">Categories</a>
+                        </li>
+                        <li class="nav-item">
+                          <a class="nav-link" href="#">Deals</a>
+                        </li>
+                        <li class="nav-item">
+                          <a class="nav-link" href="#">About</a>
+                        </li>
+                        <li class="nav-item">
+                          <a class="nav-link" href="#">Contact Us</a>
+                        </li>
+                        <li class="nav-item">
+                          <div class="nav-search">
+                            <input type="text" placeholder="Search Product" maxlength="15" ng-model="search">
+                            <img src="css/bootstrap-icons-1.10.3/search.svg" alt="">
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </nav>
+          </header>
+
+    <div ng-view></div>
+
+    <footer>
+        <div class="footer-cont-container">
+          <div class="footer-cont">
+            <h4>About Us</h4>
+            <hr>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed veritatis expedita, voluptate eum Lorem ipsum dolor, sit amet consectetur adipisicing jnh uih m9j ij9j09.k0k.09  <br> <br>
+            <img src="images/bootstrap-icons-1.10.3/facebook.svg" alt="">
+            <img src="images/bootstrap-icons-1.10.3/twitter.svg" alt="">
+            <img src="images/bootstrap-icons-1.10.3/google.svg" alt="">
+            <img src="images/bootstrap-icons-1.10.3/linkedin.svg" alt="">
+            <img src="images/bootstrap-icons-1.10.3/wifi.svg" alt="">
+          </div>
+          <div class="footer-cont">
+            <h4>Get in Touch</h4>
+            <hr>
+            <p>Location:</p>
+            Lorem ipsum dolor sit amet consectetur adipisi jjuhihijin. <br> <br>
+            <p>Contact:</p>
+            Phone : +012 345 6789 0123 <br>
+            Email : info@example.com
+          </div>
+          <div class="footer-cont">
+            <h4>Quick Links</h4>
+            <hr>
+            <ul>
+              <li><a href="#">Home</a></li> 
+              <li><a href="#">About</a></li> 
+              <li><a href="#">Error</a></li> 
+              <li><a href="#">Shop</a></li> 
+              <li><a href="#">Contact Us</a></li> 
+            </ul>
+          </div>
+          <div class="footer-cont">
+            <h4>Sign up for your offers</h4>
+                <hr>
+                By suscribing to our mailing list, you will always get latest news and updates from us. <br> <br>
+                <input type="email" placeholder="Enter your email...">
+              </div>
+            </div>
+            <hr>
+            <p class="end-credits"> <img src="Images/bootstrap-icons-1.10.3/c-circle.svg" alt=""> 2023 Harvell Corporation. All Rights Reserved | Design by <span>Lorem</span></p>
+          </footer>
+    <script>
+        var app = angular.module('myApp', ['ngRoute']);
+        app.config(function($routeProvider) {
+  $routeProvider
+    .when('/', {
+      templateUrl: 'home.html'
+    })
+    .when('/About', {
+      templateUrl: 'About.html'
+    })
+    .otherwise({
+      redirectTo: '/'
+    });
+});
+
+    </script>
+</body>
+</html>
